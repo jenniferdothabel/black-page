@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black</title>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/hack-font@3/build/web/hack.css'>
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Unica+One&display=swap'>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            background-color: #000000;
+            color: white;
+        }
+        
+        body {
+            height: 500vh;
+            overflow-x: hidden;
+        }
+        
+        .black-section {
+            height: 100vh;
+            background-color: #000000;
+        }
+        
+        .codepen-container, .codepen-container2, .codepen-container3, .codepen-container4 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #000000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .codepen-container.active, .codepen-container2.active, .codepen-container3.active, .codepen-container4.active {
+            display: flex;
+        }
+        
+        .codepen-container p, .codepen-container2 p, .codepen-container3 p {
+            font-weight: 700;
+            text-align: center;
+            font-size: 40px;
+            font-family: Hack, sans-serif;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #000, #fff, #000);
+            letter-spacing: 5px;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-repeat: no-repeat;
+            background-size: 80%;
+            animation: shine 8s linear infinite;
+            position: relative;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position-x: -500%;
+            }
+            100% {
+                background-position-x: 500%;
+            }
+        }
+
+        /* Portal Styles */
+        .codepen-container4 {
+            background-color: #0a0a0a;
+            font-family: "Unica One", sans-serif;
+            perspective: 2000px;
+            overflow: hidden;
+        }
+
+        #portalCard {
+            position: absolute;
+            width: 300px;
+            height: 350px;
+            background: rgba(10, 12, 18, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 170, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 170, 0.5), 0 0 50px rgba(0, 179, 255, 0.3),
+                inset 0 0 20px rgba(0, 255, 170, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 2.2s cubic-bezier(0.1, 1, 0.1, 1);
+            z-index: 10;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: scale(0.85);
+        }
+
+        .gooey-effect {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.9;
+            filter: blur(2px);
+        }
+
+        .gooey-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(12px);
+            animation: float-blob 15s infinite ease-in-out;
+            opacity: 0.9;
+        }
+
+        .gooey-blob:nth-child(1) {
+            width: 250px;
+            height: 250px;
+            left: -50px;
+            top: 100px;
+            background: radial-gradient(circle, rgba(0, 255, 170, 0.7) 0%, rgba(0, 255, 170, 0) 70%);
+            animation-duration: 8s;
+        }
+
+        .gooey-blob:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            right: -30px;
+            top: 50px;
+            background: radial-gradient(circle, rgba(0, 179, 255, 0.7) 0%, rgba(0, 179, 255, 0) 70%);
+            animation-duration: 8s;
+            animation-delay: -3s;
+        }
+
+        .gooey-blob:nth-child(3) {
+            width: 180px;
+            height: 180px;
+            right: 50px;
+            bottom: 100px;
+            background: radial-gradient(circle, rgba(0, 255, 170, 0.7) 0%, rgba(0, 255, 170, 0) 70%);
+            animation-duration: 10s;
+            animation-delay: -4s;
+        }
+
+        .gooey-blob:nth-child(4) {
+            width: 220px;
+            height: 220px;
+            left: 30px;
+            bottom: 30px;
+            background: radial-gradient(circle, rgba(0, 179, 255, 0.7) 0%, rgba(0, 179, 255, 0) 70%);
+            animation-duration: 10s;
+            animation-delay: -4s;
+        }
+
+        @keyframes float-blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            20% { transform: translate(30px, 20px) scale(1.05); }
+            40% { transform: translate(20px, 40px) scale(0.95); }
+            60% { transform: translate(-20px, 30px) scale(1.1); }
+            80% { transform: translate(-30px, -20px) scale(0.9); }
+        }
+
+        #portalCard h1 {
+            color: white;
+            font-weight: 300;
+            font-size: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.8s ease;
+            text-shadow: 0 0 15px rgba(0, 255, 170, 0.7);
+            position: relative;
+            z-index: 5;
+            line-height: 1;
+            text-align: center;
+        }
+
+        #portalButton {
+            padding: 16px 38px;
+            background: rgba(10, 12, 20, 0.3);
+            border: 2px solid #00ffaa;
+            border-radius: 50px;
+            color: white;
+            font-family: "Unica One", sans-serif;
+            font-weight: 400;
+            font-size: 22px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+
+        #portalButton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 170, 0.7);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            border-color: #00ffdd;
+        }
+
+        .card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="black-section">
+    </div>
+    
+    <div class="codepen-container" id="codepenContainer">
+        <p>Everyone Seeks a Purpose</p>
+    </div>
+
+    <div class="codepen-container2" id="codepenContainer2">
+        <p>A Life Plan</p>
+    </div>
+
+    <div class="codepen-container3" id="codepenContainer3">
+        <p>The Blueprint</p>
+    </div>
+
+    <div class="codepen-container4" id="codepenContainer4">
+        <div id="portalCard">
+            <div class="gooey-effect">
+                <div class="gooey-blob"></div>
+                <div class="gooey-blob"></div>
+                <div class="gooey-blob"></div>
+                <div class="gooey-blob"></div>
+            </div>
+            <div id="portalContent">
+                <h1>Your<br>Blueprint</h1>
+                <button id="portalButton">Collect</button>
+            </div>
+            <canvas class="card-bg" id="cardBgEffect"></canvas>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const codepenContainer = document.getElementById('codepenContainer');
+            const codepenContainer2 = document.getElementById('codepenContainer2');
+            const codepenContainer3 = document.getElementById('codepenContainer3');
+            const codepenContainer4 = document.getElementById('codepenContainer4');
+            
+            // Hide all containers first
+            codepenContainer.classList.remove('active');
+            codepenContainer2.classList.remove('active');
+            codepenContainer3.classList.remove('active');
+            codepenContainer4.classList.remove('active');
+            
+            // Show appropriate container based on scroll position
+            if (scrollPosition > windowHeight * 3.5) {
+                codepenContainer4.classList.add('active');
+            } else if (scrollPosition > windowHeight * 2.5) {
+                codepenContainer3.classList.add('active');
+            } else if (scrollPosition > windowHeight * 1.5) {
+                codepenContainer2.classList.add('active');
+            } else if (scrollPosition > windowHeight * 0.5) {
+                codepenContainer.classList.add('active');
+            }
+        });
+
+        // Simple portal button interaction
+        const portalButton = document.getElementById('portalButton');
+        if (portalButton) {
+            portalButton.addEventListener('click', function() {
+                alert('Welcome to your Blueprint portal!');
+            });
+        }
+    </script>
+</body>
+</html>
